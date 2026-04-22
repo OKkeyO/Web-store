@@ -1,6 +1,7 @@
 import React from "react";
 
 import Header from "./components/Header";
+import Footer from "./components/Footer";
 import Products from "./pages/Products";
 import Categories from "./pages/Categories";
 import Deals from "./pages/Deals";
@@ -18,13 +19,14 @@ function App() {
             <main className="flex-1 bg-gray-50 min-h-screen">
                 <Routes>
                     <Route path="/products" element={<Products/>}/>
-                    <Route path="/categorias" element={<Categories/>}/>
+                    <Route path="/categories" element={<Categories/>}/>
                     <Route path="/deals" element={<Deals/>}/>
                     <Route path="/about" element={<About/>}/>
                     <Route path="/cart" element={<Cart/>}/>
                 </Routes>
             </main>
 
+            <Footer/>
         </BrowserRouter>
     );
 }

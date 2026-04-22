@@ -6,7 +6,7 @@ import MenuIcon from "../images/icons/menu.png"
 
 const navigation = [
     {name: "Products", href: "/products"},
-    {name: "Categories", href: "/categorias"},
+    {name: "Categories", href: "/categories"},
     {name: "Deals", href: "/deals"},
     {name: "About", href: "/about"},
 ];
@@ -23,7 +23,7 @@ const Header = () => {
                             bg-gradient-to-br from-blue-600 to-purple-600">
                             <span className="text-2xl font-bold text-white">T</span>
                         </div>
-                        <span className="font-bold text-xl hidden">TechStore</span>
+                        <span className="hidden md:inline-block font-bold text-xl">TechStore</span>
                     </Link>
 
                     <nav className="hidden md:flex gap-8">
