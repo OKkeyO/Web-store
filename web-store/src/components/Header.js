@@ -8,7 +8,7 @@ export default class Header extends Component {
             <>
                 <header className="sticky top-0 z-50 w-full border-b bg-white shadow-md">
                     <div className="flex h-16 items-center justify-between px-5">
-                        <a href="/" className="flex gap-2 items-center">
+                        <a href="/products" className="flex gap-2 items-center">
                             <div className="flex h-10 w-10 items-center justify-center rounded-xl
                             bg-gradient-to-br from-blue-600 to-purple-600">
                                 <span className="text-2xl font-bold text-white">T</span>
@@ -17,7 +17,7 @@ export default class Header extends Component {
                         </a>
 
                         <nav className="md:flex gap-8">
-                            <a href="/" className="hover:text-blue-600">Products</a>
+                            <a href="/products" className="hover:text-blue-600">Products</a>
                             <a href="/categorias" className="hover:text-blue-600">Categories</a>
                             <a href="/deals" className="hover:text-blue-600">Deals</a>
                             <a href="/about" className="hover:text-blue-600">About</a>

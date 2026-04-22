@@ -1,13 +1,30 @@
+import React from "react";
+
 import Header from "./components/Header";
+import Products from "./pages/Products";
+import Categories from "./pages/Categories";
+import Deals from "./pages/Deals";
+import About from "./pages/About";
+import Cart from "./pages/Cart";
+
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 function App() {
   return (
     <>
       <div>
         <Header />
-          <h1 className="text-center text-3xl font-bold text-blue-500">
-              Tailwind работает
-          </h1>
+
+          <BrowserRouter>
+              <Routes>
+                  <Route path="/products" element={<Products />} />
+                  <Route path="/categorias" element={<Categories />} />
+                  <Route path="/deals" element={<Deals />} />
+                  <Route path="/about" element={<About />} />
+                  <Route path="/cart" element={<Cart />} />
+              </Routes>
+          </BrowserRouter>
+
       </div>
     </>
   );
