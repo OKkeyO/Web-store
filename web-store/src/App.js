@@ -7,27 +7,26 @@ import Deals from "./pages/Deals";
 import About from "./pages/About";
 import Cart from "./pages/Cart";
 
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import {BrowserRouter, Routes, Route} from 'react-router-dom';
 
 function App() {
-  return (
-    <>
-      <div>
-        <Header />
+    return (
+        <BrowserRouter>
 
-          <BrowserRouter>
-              <Routes>
-                  <Route path="/products" element={<Products />} />
-                  <Route path="/categorias" element={<Categories />} />
-                  <Route path="/deals" element={<Deals />} />
-                  <Route path="/about" element={<About />} />
-                  <Route path="/cart" element={<Cart />} />
-              </Routes>
-          </BrowserRouter>
+            <Header/>
 
-      </div>
-    </>
-  );
+            <main className="flex-1 bg-gray-50 min-h-screen">
+                <Routes>
+                    <Route path="/products" element={<Products/>}/>
+                    <Route path="/categorias" element={<Categories/>}/>
+                    <Route path="/deals" element={<Deals/>}/>
+                    <Route path="/about" element={<About/>}/>
+                    <Route path="/cart" element={<Cart/>}/>
+                </Routes>
+            </main>
+
+        </BrowserRouter>
+    );
 }
 
 export default App;
