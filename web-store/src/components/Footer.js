@@ -1,6 +1,22 @@
-import React, {useState} from "react";
+import React from "react";
 import {Link} from "react-router-dom";
 
+import FacebookIcon from "../images/icons/facebook.png"
+import TwitterIcon from "../images/icons/twitter.png"
+import InstagramIcon from "../images/icons/instagram.png"
+import YoutubeIcon from "../images/icons/youtube.png"
+
+function SocialLink(props)  {
+    return(
+        <div className="flex gap-3">
+            <Link to="/" className="flex h-9 w-9 items-center justify-center rounded-full
+                                bg-gray-200 text-gray-700 hover:bg-blue-600 hover:text-white transition-colors">
+                <img src={props.source} alt={props.source}
+                     className="h-4 w-4"/>
+            </Link>
+        </div>
+    )
+}
 
 const Footer = () => {
     return (
@@ -16,9 +32,15 @@ const Footer = () => {
                                 </div>
                                 <span className="hidden md:inline-block font-bold text-xl">TechStore</span>
                             </div>
-                            <p className="text-gray-600 text-sm">
+                            <p className="text-gray-600 text-sm mb-4">
                                 Your trusted destination for premium electronics and tech accessories. Quality products, competitive prices, exceptional service.
                             </p>
+                            <div className="flex gap-3">
+                                <SocialLink source={FacebookIcon} />
+                                <SocialLink source={TwitterIcon} />
+                                <SocialLink source={InstagramIcon} />
+                                <SocialLink source={YoutubeIcon} />
+                            </div>
                         </div>
                         <div>
                             <h3 className="font-semibold mb-4 text-xl">
@@ -26,7 +48,7 @@ const Footer = () => {
                             </h3>
                             <ul className="space-y-2 text-sm">
                                 <li>
-                                    <Link to="/products" className="text-gray-600 hover:text-blue-600 transition-colors">
+                                    <Link to="/" className="text-gray-600 hover:text-blue-600 transition-colors">
                                         Shop All Products</Link>
                                 </li>
                                 <li>
@@ -38,7 +60,7 @@ const Footer = () => {
                                         About Us</Link>
                                 </li>
                                 <li>
-                                    <Link to="/products" className="text-gray-600 hover:text-blue-600 transition-colors">
+                                    <Link to="/" className="text-gray-600 hover:text-blue-600 transition-colors">
                                         Contact Support</Link>
                                 </li>
                             </ul>
@@ -47,19 +69,19 @@ const Footer = () => {
                             <h3 className="font-semibold mb-4 text-xl">Custom Service</h3>
                             <ul className="space-y-2 text-sm">
                                 <li>
-                                    <Link to="/products" className="text-gray-600 hover:text-blue-600 transition-colors">
+                                    <Link to="/" className="text-gray-600 hover:text-blue-600 transition-colors">
                                         Shipping Information</Link>
                                 </li>
                                 <li>
-                                    <Link to="/products" className="text-gray-600 hover:text-blue-600 transition-colors">
+                                    <Link to="/" className="text-gray-600 hover:text-blue-600 transition-colors">
                                         Returns & Exchanges</Link>
                                 </li>
                                 <li>
-                                    <Link to="/products" className="text-gray-600 hover:text-blue-600 transition-colors">
+                                    <Link to="/" className="text-gray-600 hover:text-blue-600 transition-colors">
                                         FAQ</Link>
                                 </li>
                                 <li>
-                                    <Link to="/products" className="text-gray-600 hover:text-blue-600 transition-colors">
+                                    <Link to="/" className="text-gray-600 hover:text-blue-600 transition-colors">
                                         Track Order</Link>
                                 </li>
                             </ul>
@@ -86,9 +108,9 @@ const Footer = () => {
                     <div className="mt-12 border-t pt-8 text-center text-sm text-gray-600">
                         <p>© 2026 TechStore. All rights reserved.</p>
                         <div className="mt-2 flex justify-center gap-4">
-                            <Link to="products" className="hover:text-blue-600 transition-colors">Privacy Policy</Link>
-                            <Link to="products" className="hover:text-blue-600 transition-colors">Terms of Service</Link>
-                            <Link to="products" className="hover:text-blue-600 transition-colors">Cookie Policy</Link>
+                            <Link to="/" className="hover:text-blue-600 transition-colors">Privacy Policy</Link>
+                            <Link to="/" className="hover:text-blue-600 transition-colors">Terms of Service</Link>
+                            <Link to="/" className="hover:text-blue-600 transition-colors">Cookie Policy</Link>
                         </div>
                     </div>
                 </div>
