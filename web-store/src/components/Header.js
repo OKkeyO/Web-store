@@ -5,7 +5,7 @@ import CartIcon from "../images/icons/cart.png"
 import MenuIcon from "../images/icons/menu.png"
 
 const navigation = [
-    {name: "Products", href: "/products"},
+    {name: "Products", href: "/"},
     {name: "Categories", href: "/categories"},
     {name: "Deals", href: "/deals"},
     {name: "About", href: "/about"},
@@ -18,7 +18,7 @@ const Header = () => {
         <>
             <header className="sticky top-0 z-50 w-full border-b bg-white shadow-md">
                 <div className="flex h-16 items-center justify-between px-5">
-                    <Link to="/products" className="flex gap-2 items-center">
+                    <Link to="/" className="flex gap-2 items-center">
                         <div className="flex h-10 w-10 items-center justify-center rounded-xl
                             bg-gradient-to-br from-blue-600 to-purple-600">
                             <span className="text-2xl font-bold text-white">T</span>

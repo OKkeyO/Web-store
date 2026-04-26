@@ -1,11 +1,11 @@
-import React, {Component} from "react";
+import React from "react";
 
-export default class Deals extends Component {
-    render() {
-        return (
-            <>
-                <h1>Deals</h1>
-            </>
-        )
-    }
+const Deals = () => {
+    return (
+        <>
+            <h1>Deals</h1>
+        </>
+    )
 }
+
+export default Deals;

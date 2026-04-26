@@ -18,7 +18,7 @@ function App() {
 
             <main className="flex-1 bg-gray-50 min-h-screen">
                 <Routes>
-                    <Route path="/products" element={<Products/>}/>
+                    <Route path="/" element={<Products/>}/>
                     <Route path="/categories" element={<Categories/>}/>
                     <Route path="/deals" element={<Deals/>}/>
                     <Route path="/about" element={<About/>}/>
