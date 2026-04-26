@@ -2,8 +2,9 @@ import React, {useState} from "react";
 import {Link} from "react-router-dom";
 
 import Rating from "../scripts/Rating";
+import SortDropdown from "../components/SortDropdown";
 
-import { products } from "../data/merchandise";
+import {products} from "../data/merchandise";
 
 import FilterIcon from "../images/icons/settings.png"
 
@@ -35,6 +36,17 @@ function Product(props) {
 }
 
 const Products = () => {
+
+    const [sortBy, setSortBy] = useState("name-asc");
+
+    const sortedProducts = [...products].sort((a, b) => {
+        if (sortBy === "price-asc") return a.cost - b.cost;
+        if (sortBy === "price-desc") return b.cost - a.cost;
+        if (sortBy === "name-asc") return a.name.localeCompare(b.name);
+        if (sortBy === "name-desc") return b.name.localeCompare(a.name);
+        return 0;
+    });
+
     return (
         <>
             <div className="container mx-auto px-4 py-6 lg:px-8">
@@ -46,12 +58,7 @@ const Products = () => {
                     <div className="flex items-center gap-2">
                         <p className="text-sm text-gray-600">{products.length} products</p>
                     </div>
-                    <div className="flex items-center gap-2">
-                        <span className="text-sm text-gray-600">Sort by</span>
-                        <button type="button">
-
-                        </button>
-                    </div>
+                    <SortDropdown sortBy={sortBy} setSortBy={setSortBy} />
                 </div>
                 <div className="flex gap-8">
                     <aside className="hidden lg:block w-64 flex-shrink-0">
@@ -69,9 +76,9 @@ const Products = () => {
                     </aside>
                     <div className="flex-1">
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {products.map(product => (
+                            {sortedProducts.map(product => (
                                 <Product link="/" source={product.image} name={product.name} cost={product.cost}
-                                    category={product.category} rating={product.rating} />
+                                         category={product.category} rating={product.rating}/>
                             ))}
                         </div>
                     </div>

@@ -33,8 +33,6 @@ const Rating = ({ value }) => {
                     }
                 })}
             </div>
-
-            { }
             <span className="text-sm text-gray-600">({value})</span>
         </div>
     );
