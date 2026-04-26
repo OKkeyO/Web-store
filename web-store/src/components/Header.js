@@ -1,18 +1,37 @@
-import React, {useState} from "react";
+import React, {useState, useEffect} from "react";
 import {Link, NavLink} from "react-router-dom";
 
-import CartIcon from "../images/icons/cart.png"
 import MenuIcon from "../images/icons/menu.png"
+import {ShoppingCart} from "lucide-react";
 
-const navigation = [
-    {name: "Products", href: "/"},
-    {name: "Categories", href: "/categories"},
-    {name: "Deals", href: "/deals"},
-    {name: "About", href: "/about"},
-];
 
 const Header = () => {
+    const navigation = [
+        {name: "Products", href: "/"},
+        {name: "Categories", href: "/categories"},
+        {name: "Deals", href: "/deals"},
+        {name: "About", href: "/about"},
+    ];
+
     const [isOpen, setIsOpen] = useState(false);
+
+    const [cartCount, setCartCount] = useState(0);
+
+    const updateCartCount = () => {
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        setCartCount(totalItems);
+    };
+
+    useEffect(() => {
+        updateCartCount();
+
+        window.addEventListener("storage", updateCartCount);
+
+        return () => {
+            window.removeEventListener("storage", updateCartCount);
+        };
+    }, []);
 
     return (
         <>
@@ -36,8 +55,16 @@ const Header = () => {
 
                     <div className="flex items-center gap-4">
                         <Link to="/cart"
-                              className="relative flex h-10 w-10 items-center justify-center rounded-full text-gray-700 hover:bg-gray-100 transition-colors">
-                            <img src={CartIcon} alt="Cart" className="w-5 h-5"/>
+                              className="relative flex h-10 w-10 items-center justify-center rounded-full text-gray-700
+                              hover:bg-gray-100 transition-colors">
+                            <ShoppingCart className="h-5 w-5"/>
+                            {cartCount > 0 ? (
+                                <span
+                                    className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full
+                                    bg-blue-600 text-[10px] font-bold text-white shadow-sm">
+                                    {cartCount}
+                                </span>
+                            ) : null}
                         </Link>
                         <button className="md:hidden p-2" onClick={() => setIsOpen((!isOpen))}>
                             <img src={MenuIcon} alt="Menu" className="w-5 h-5"/>
@@ -48,7 +75,8 @@ const Header = () => {
                 {isOpen && (
                     <div className="md:hidden border-t bg-white p-4 space-y-2">
                         {navigation.map((item) => (
-                            <Link key={item.name} to={item.href} className="hover:text-blue-600 block py-1" onClick={() => setIsOpen(false)}>
+                            <Link key={item.name} to={item.href} className="hover:text-blue-600 block py-1"
+                                  onClick={() => setIsOpen(false)}>
                                 {item.name}
                             </Link>
                         ))}
