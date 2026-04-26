@@ -1,8 +1,34 @@
+import React from "react";
+
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+import Products from "./pages/Products";
+import Categories from "./pages/Categories";
+import Deals from "./pages/Deals";
+import About from "./pages/About";
+import Cart from "./pages/Cart";
+
+import {BrowserRouter, Routes, Route} from 'react-router-dom';
 
 function App() {
-  return (
-    <h1>Hello world!!!</h1>
-  );
+    return (
+        <BrowserRouter>
+
+            <Header/>
+
+            <main className="flex-1 bg-gray-50 min-h-screen">
+                <Routes>
+                    <Route path="/" element={<Products/>}/>
+                    <Route path="/categories" element={<Categories/>}/>
+                    <Route path="/deals" element={<Deals/>}/>
+                    <Route path="/about" element={<About/>}/>
+                    <Route path="/cart" element={<Cart/>}/>
+                </Routes>
+            </main>
+
+            <Footer/>
+        </BrowserRouter>
+    );
 }
 
 export default App;
