@@ -18,15 +18,15 @@ const AddToCartSection = ({ product }) => {
             existingCart.push({
                 id: product.id,
                 name: product.name,
-                price: product.price,
-                image: product.image,
+                category: product.category,
+                cost: product.cost,
+                image: product.images[0],
                 quantity: quantity
             });
         }
 
         localStorage.setItem('cart', JSON.stringify(existingCart));
 
-        // Опционально: можно вызвать событие, чтобы Header обновил цифру на корзине
         window.dispatchEvent(new Event('storage'));
     };
 

@@ -14,6 +14,7 @@ const ProductDetail = () => {
 
     const {id} = useParams();
     const product = products.find((item) => item.id === Number(id));
+
     if (!product) {
         return (
             <div className="min-h-screen flex items-center justify-center">
