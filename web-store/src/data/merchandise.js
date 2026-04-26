@@ -1,9 +1,17 @@
+import speakerImg from "../images/products/Speaker.jfif";
+import headphonesImg from "../images/products/Headphones.jfif";
+import laptopImg from "../images/products/Laptop.jfif";
+import tabletImg from "../images/products/Tablet.jfif";
+import watchImg from "../images/products/Watch.jfif";
+import cameraImg from "../images/products/Camera.jfif";
+
+
 export const products = [
     {
         id:1,
         name: "Portable Bluetooth Speaker",
         category: "Audio",
-        image: "/images/products/Speaker.jfif",
+        image: speakerImg,
         rating: 3.5,
         ratingBase: "Based on 327 reviews",
         cost: 129.99,
@@ -21,7 +29,7 @@ export const products = [
         id: 2,
         name: "Premium Wireless Headphones",
         category: "Audio",
-        image: "/images/products/Headphones.jfif",
+        image: headphonesImg,
         rating: 5,
         ratingBase: "Based on 327 reviews",
         cost: 299.99,
@@ -39,7 +47,7 @@ export const products = [
         id: 3,
         name: "Professional DSLR Camera",
         category: "Photography",
-        image: "/images/products/Camera.jfif",
+        image: cameraImg,
         rating: 5,
         ratingBase: "Based on 327 reviews",
         cost: 2499.99,
@@ -57,7 +65,7 @@ export const products = [
         id: 4,
         name: "Professional Laptop Pro",
         category: "Computers",
-        image: "/images/products/Laptop.jfif",
+        image: laptopImg,
         rating: 4.5,
         ratingBase: "Based on 327 reviews",
         cost: 1899.99,
@@ -75,7 +83,7 @@ export const products = [
         id: 5,
         name: "Smart Fitness Watch Ultra",
         category: "Wearables",
-        image: "/images/products/Watch.jfif",
+        image: watchImg,
         rating: 4,
         ratingBase: "Based on 327 reviews",
         cost: 449.99,
@@ -93,7 +101,7 @@ export const products = [
         id: 6,
         name: "Ultra-Thin Tablet Pro",
         category: "Tablets",
-        image: "/images/products/Tablet.jfif",
+        image: tabletImg,
         rating: 4.5,
         ratingBase: "Based on 327 reviews",
         cost: 799.99,
