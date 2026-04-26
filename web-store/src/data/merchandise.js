@@ -11,7 +11,11 @@ export const products = [
         id:1,
         name: "Portable Bluetooth Speaker",
         category: "Audio",
-        image: speakerImg,
+        images: [
+            speakerImg,
+            speakerImg,
+            speakerImg
+            ],
         rating: 3.5,
         ratingBase: "Based on 327 reviews",
         cost: 129.99,
@@ -29,7 +33,11 @@ export const products = [
         id: 2,
         name: "Premium Wireless Headphones",
         category: "Audio",
-        image: headphonesImg,
+        images: [
+            headphonesImg,
+            headphonesImg,
+            headphonesImg
+            ],
         rating: 5,
         ratingBase: "Based on 327 reviews",
         cost: 299.99,
@@ -47,7 +55,11 @@ export const products = [
         id: 3,
         name: "Professional DSLR Camera",
         category: "Photography",
-        image: cameraImg,
+        images: [
+            cameraImg,
+            cameraImg,
+            cameraImg
+            ],
         rating: 5,
         ratingBase: "Based on 327 reviews",
         cost: 2499.99,
@@ -65,7 +77,11 @@ export const products = [
         id: 4,
         name: "Professional Laptop Pro",
         category: "Computers",
-        image: laptopImg,
+        images: [
+            laptopImg,
+            laptopImg,
+            laptopImg
+            ],
         rating: 4.5,
         ratingBase: "Based on 327 reviews",
         cost: 1899.99,
@@ -83,7 +99,11 @@ export const products = [
         id: 5,
         name: "Smart Fitness Watch Ultra",
         category: "Wearables",
-        image: watchImg,
+        images: [
+            watchImg,
+            watchImg,
+            watchImg
+            ],
         rating: 4,
         ratingBase: "Based on 327 reviews",
         cost: 449.99,
@@ -101,7 +121,11 @@ export const products = [
         id: 6,
         name: "Ultra-Thin Tablet Pro",
         category: "Tablets",
-        image: tabletImg,
+        images: [
+            tabletImg,
+            tabletImg,
+            tabletImg
+            ],
         rating: 4.5,
         ratingBase: "Based on 327 reviews",
         cost: 799.99,
