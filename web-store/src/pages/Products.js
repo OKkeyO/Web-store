@@ -1,5 +1,4 @@
 import React, {useState} from "react";
-import {Link} from "react-router-dom";
 
 import MobileFilterDrawer from "../scripts/MobileFilterDrawer";
 import SortDropdown from "../components/SortDropdown";
@@ -76,11 +75,7 @@ const Products = () => {
                     <div className="flex-1">
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                             {sortedProducts.map(product => (
-                                <Link key={product.id} to={`/product/${product.id}`}
-                                      className="group block overflow-hidden rounded-lg border
-                                      border-gray-200 bg-white transition-shadow hover:shadow-lg">
                                     <ProductCard product={product} />
-                                </Link>
                             ))}
                         </div>
                     </div>

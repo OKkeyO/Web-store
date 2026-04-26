@@ -4,6 +4,7 @@ import {useParams, Link} from "react-router-dom";
 import {products} from "../data/merchandise";
 
 import Rating from "../scripts/Rating";
+import AddToCart from "../scripts/AddToCartSection";
 import ProductCard from "../components/ProductCard";
 import Accordion from "../components/ProductAccordion";
 import Gallery from "../components/ProductGallery";
@@ -72,8 +73,7 @@ const ProductDetail = () => {
                             <h2 className="mb-3 text-xl font-semibold">Description</h2>
                             <p className="text-gray-700 leading-relaxed">{product.description}</p>
                         </div>
-                        <div></div>
-                        <button></button>
+                        <AddToCart product={product} />
                         <div>
                             <Accordion product={product}/>
                         </div>
