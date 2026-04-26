@@ -7,6 +7,7 @@ import Categories from "./pages/Categories";
 import Deals from "./pages/Deals";
 import About from "./pages/About";
 import Cart from "./pages/Cart";
+import ProductDetail from "./pages/ProductDetail";
 
 import {BrowserRouter, Routes, Route} from 'react-router-dom';
 
@@ -23,6 +24,7 @@ function App() {
                     <Route path="/deals" element={<Deals/>}/>
                     <Route path="/about" element={<About/>}/>
                     <Route path="/cart" element={<Cart/>}/>
+                    <Route path="/product/:id" element={<ProductDetail />} />
                 </Routes>
             </main>
 
