@@ -38,11 +38,13 @@ const Cart = () => {
     const subtotal = cartItems.reduce((sum, item) => sum + item.cost * item.quantity, 0);
 
     const discountRate = 0.10;
-    const discountAmount = isApplied ? subtotal * discountRate : 0;
 
-    const tax = (subtotal - discountAmount) * 0.08;
+    const tax = subtotal * 0.08;
 
-    const total = subtotal - discountAmount + tax;
+    let total = subtotal + tax;
+    const discountAmount = isApplied ? total * discountRate : 0;
+
+    total -= discountAmount;
 
     const handleApplyPromo = () => {
         if (promoCode.toUpperCase() === "SAVE10") {
