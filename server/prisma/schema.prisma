@@ -3,6 +3,11 @@
 
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
+enum Role {
+  customer
+  admin
+}
+
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
@@ -10,4 +15,52 @@ generator client {
 
 datasource db {
   provider = "mysql"
+}
+
+model User {
+  id            Int      @id @default(autoincrement())
+  email         String   @unique
+  password_hash String
+  role          Role     @default(customer)
+  created_at    DateTime @default(now())
+  cart          Cart?
+}
+
+model Product {
+  id             Int        @id @default(autoincrement())
+  title          String     @db.VarChar(100)
+  description    String     @db.Text
+  price          Decimal    @db.Decimal(10, 2)
+  rating         Float      @default(0)
+  images         Json
+  stock_quantity Int        @default(0)
+  created_at     DateTime   @default(now())
+  cartItems      CartItem[]
+}
+
+model Cart {
+  id     Int        @id @default(autoincrement())
+  userId Int        @unique
+  user   User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items  CartItem[]
+}
+
+model CartItem {
+  id        Int     @id @default(autoincrement())
+  cartId    Int
+  cart      Cart    @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  productId Int
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  quantity  Int     @default(1)
+
+  @@unique([cartId, productId])
+  @@index([productId])
+  @@index([cartId])
+}
+
+model PromoCode {
+  id                  Int     @id @default(autoincrement())
+  code                String  @unique
+  discount_percentage Float
+  is_active           Boolean @default(true)
 }
