@@ -1,6 +1,7 @@
 import express from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';
+import authRoutes from "./routes/auth.routes";
 
 dotenv.config();
 
@@ -17,3 +18,6 @@ app.get('/api/health', (req, res) => {
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 })
+
+app.use(express.json());
+app.use('/api/auth', authRoutes);
