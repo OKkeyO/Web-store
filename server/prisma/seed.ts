@@ -1,12 +1,7 @@
-import 'dotenv';
-import { PrismaClient, Role } from '../src/generated/prisma/client';
-import { PrismaMariaDb } from '@prisma/adapter-mariadb';
+import {prisma} from "../src/lib/prisma";
+import {Role} from '../src/generated/prisma/enums';
 import bcrypt from 'bcrypt';
-import dotenv from "dotenv";
 
-dotenv.config();
-const adapter = new PrismaMariaDb(process.env.DATABASE_URL!);
-const prisma = new PrismaClient({ adapter });
 
 async function main() {
     console.log('Start seeding...');
@@ -15,7 +10,7 @@ async function main() {
     const customerPassword = await bcrypt.hash('customer123', 10);
 
     await prisma.user.upsert({
-        where: { email: 'admin@webstore.com' },
+        where: {email: 'admin@webstore.com'},
         update: {},
         create: {
             email: 'admin@webstore.com',
@@ -25,7 +20,7 @@ async function main() {
     });
 
     await prisma.user.upsert({
-        where: { email: 'customer@webstore.com' },
+        where: {email: 'customer@webstore.com'},
         update: {},
         create: {
             email: 'customer@webstore.com',
@@ -35,8 +30,8 @@ async function main() {
     });
 
     await prisma.promoCode.upsert({
-        where: { code: 'SAVE10' },
-        update: { is_active: true, discount_percentage: 10 },
+        where: {code: 'SAVE10'},
+        update: {is_active: true, discount_percentage: 10},
         create: {
             code: 'SAVE10',
             discount_percentage: 10,
@@ -60,7 +55,7 @@ async function main() {
                     specs: {
                         OutputPower: "20W",
                         BatteryLife: "15 hours",
-                        WaterRating:  "IPX7",
+                        WaterRating: "IPX7",
                         Bluetooth: "5.2",
                         Range: "30 meters",
                         Charging: "USB-C"
