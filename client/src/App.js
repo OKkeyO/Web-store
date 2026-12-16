@@ -8,6 +8,7 @@ import Deals from "./pages/Deals";
 import About from "./pages/About";
 import Cart from "./pages/Cart";
 import ProductDetail from "./pages/ProductDetail";
+import AuthProvider from "./context/AuthContext";
 
 import {BrowserRouter, Routes, Route} from 'react-router-dom';
 
@@ -15,20 +16,25 @@ function App() {
     return (
         <BrowserRouter>
 
-            <Header/>
+            <AuthProvider>
 
-            <main className="flex-1 bg-gray-50 min-h-screen">
-                <Routes>
-                    <Route path="/" element={<Products/>}/>
-                    <Route path="/categories" element={<Categories/>}/>
-                    <Route path="/deals" element={<Deals/>}/>
-                    <Route path="/about" element={<About/>}/>
-                    <Route path="/cart" element={<Cart/>}/>
-                    <Route path="/product/:id" element={<ProductDetail />} />
-                </Routes>
-            </main>
+                <Header/>
 
-            <Footer/>
+                <main className="flex-1 bg-gray-50 min-h-screen">
+                    <Routes>
+                        <Route path="/" element={<Products/>}/>
+                        <Route path="/categories" element={<Categories/>}/>
+                        <Route path="/deals" element={<Deals/>}/>
+                        <Route path="/about" element={<About/>}/>
+                        <Route path="/cart" element={<Cart/>}/>
+                        <Route path="/product/:id" element={<ProductDetail/>}/>
+                    </Routes>
+                </main>
+
+                <Footer/>
+
+            </AuthProvider>
+
         </BrowserRouter>
     );
 }
