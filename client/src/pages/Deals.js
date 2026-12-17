@@ -7,7 +7,7 @@ import {normalizeProduct} from "../utils/productAdapter";
 import ProductCard from "../components/ProductCard";
 
 const Deals = () => {
-    const targetId = [2, 3, 4, 5];
+    const targetId = [12, 13, 14, 15];
 
     const [dealsProducts, setDealsProducts] = useState([]);
     const [loading, setLoading] = useState(true);

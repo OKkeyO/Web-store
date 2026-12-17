@@ -61,9 +61,9 @@ async function main() {
                         Charging: "USB-C"
                     },
                     images: [
-                        'https://picsum.photos/seed/kb1/800/600',
-                        'https://picsum.photos/seed/kb2/800/600',
-                        'https://picsum.photos/seed/kb3/800/600',
+                        'https://res.cloudinary.com/ojv9f4rh/image/upload/v1797524837/Speaker-1.jpg',
+                        'https://res.cloudinary.com/ojv9f4rh/image/upload/v1797524838/Speaker-2.webp',
+                        'https://res.cloudinary.com/ojv9f4rh/image/upload/v1797524838/Speaker-3.avif',
                     ],
                 },
                 {
@@ -83,9 +83,9 @@ async function main() {
                         ChargingTime: "2 hours"
                     },
                     images: [
-                        'https://picsum.photos/seed/mouse1/800/600',
-                        'https://picsum.photos/seed/mouse2/800/600',
-                        'https://picsum.photos/seed/mouse3/800/600',
+                        'https://res.cloudinary.com/ojv9f4rh/image/upload/v1797524818/Headphones-1.jpg',
+                        'https://res.cloudinary.com/ojv9f4rh/image/upload/v1797524820/Headphones-2.jpg',
+                        'https://res.cloudinary.com/ojv9f4rh/image/upload/v1797524829/Headphones-3.jpg',
                     ],
                 },
                 {
@@ -105,9 +105,75 @@ async function main() {
                         Display: `3.2" Tilting Touchscreen`
                     },
                     images: [
-                        'https://picsum.photos/seed/hp1/800/600',
-                        'https://picsum.photos/seed/hp2/800/600',
-                        'https://picsum.photos/seed/hp3/800/600',
+                        'https://res.cloudinary.com/ojv9f4rh/image/upload/v1797524799/Camera-1.jpg',
+                        'https://res.cloudinary.com/ojv9f4rh/image/upload/v1797524807/Camera-2.webp',
+                        'https://res.cloudinary.com/ojv9f4rh/image/upload/v1797524811/Camera-3.jpg',
+                    ],
+                },
+                {
+                    title: 'Professional Laptop Pro',
+                    category: 'Computers',
+                    description: "Powerful performance meets sleek design in this professional laptop. Equipped with the latest processor, stunning display, and all-day battery life. Ideal for creative professionals and power users.",
+                    price: 1899.99,
+                    rating: 4.5,
+                    rating_base: 'Based on 327 reviews',
+                    stock_quantity: 4,
+                    specs: {
+                        Processor: "Intel Core i9",
+                        RAM: "32GB DDR5",
+                        Storage: "1TB SSD",
+                        Display: `15.6" 4K OLED`,
+                        Graphics: "NVIDIA RTX 4060",
+                        Battery: "12 hours"
+                    },
+                    images: [
+                        'https://res.cloudinary.com/ojv9f4rh/image/upload/v1797524829/Laptop-1.jpg',
+                        'https://res.cloudinary.com/ojv9f4rh/image/upload/v1797524830/Laptop-2.jpg',
+                        'https://res.cloudinary.com/ojv9f4rh/image/upload/v1797524837/Laptop-3.jpg',
+                    ],
+                },
+                {
+                    title: "Smart Fitness Watch Ultra",
+                    category: "Wearables",
+                    description: "Track your fitness goals with precision and style. Features advanced health monitoring, GPS tracking, and a vibrant always-on display. Water-resistant and built for active lifestyles.",
+                    price: 449.99,
+                    rating: 4,
+                    rating_base: 'Based on 327 reviews',
+                    stock_quantity: 13,
+                    specs: {
+                        Display: `1.9" AMOLED`,
+                        BatteryLife: "7 days",
+                        WaterResistance: "50m",
+                        GPS: "Built-in",
+                        HealthSensors: "Heart Rate, SpO2, ECG",
+                        Compatibility: "iOS & Android"
+                    },
+                    images: [
+                        'https://res.cloudinary.com/ojv9f4rh/image/upload/v1797524838/Watch-1.jpg',
+                        'https://res.cloudinary.com/ojv9f4rh/image/upload/v1797524838/Watch-2.webp',
+                        'https://res.cloudinary.com/ojv9f4rh/image/upload/v1797524839/Watch-3.jpg',
+                    ],
+                },
+                {
+                    title: "Ultra-Thin Tablet Pro",
+                    category: "Tablets",
+                    description: "Experience productivity and entertainment on a stunning display. This ultra-thin tablet features powerful performance, all-day battery, and support for stylus input. Perfect for work and play.",
+                    price: 799.99,
+                    rating: 4.5,
+                    rating_base: 'Based on 327 reviews',
+                    stock_quantity: 75,
+                    specs: {
+                        Display: `12.9" Liquid Retina`,
+                        Processor: "M2 Chip",
+                        Storage: "256GB",
+                        RAM: "8GB",
+                        Battery: "10 hours",
+                        StylusSupport: "Yes"
+                    },
+                    images: [
+                        'https://res.cloudinary.com/ojv9f4rh/image/upload/v1797524838/Tablet-1.jpg',
+                        'https://res.cloudinary.com/ojv9f4rh/image/upload/v1797524838/Tablet-2.jpg',
+                        'https://res.cloudinary.com/ojv9f4rh/image/upload/v1797524838/Tablet-3.webp',
                     ],
                 },
             ],

@@ -1,9 +1,9 @@
-import speakerImg from '../images/products/Speaker.jfif';
-import headphonesImg from '../images/products/Headphones.jfif';
-import laptopImg from '../images/products/Laptop.jfif';
-import tabletImg from '../images/products/Tablet.jfif';
-import watchImg from '../images/products/Watch.jfif';
-import cameraImg from '../images/products/Camera.jfif';
+import speakerImg from '../images/products/Speaker-1.jfif';
+import headphonesImg from '../images/products/Headphones-1.jfif';
+import laptopImg from '../images/products/Laptop-1.jfif';
+import tabletImg from '../images/products/Tablet-1.jfif';
+import watchImg from '../images/products/Watch-1.jfif';
+import cameraImg from '../images/products/Camera-1.jfif';
 
 const fallbackImages = [
     speakerImg,

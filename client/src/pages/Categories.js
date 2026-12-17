@@ -1,11 +1,11 @@
 import React from "react";
 import {Link} from "react-router-dom";
 
-import Audio from "../images/products/Headphones.jfif";
-import Computers from "../images/products/Laptop.jfif";
-import Wearables from "../images/products/Watch.jfif";
-import Photography from "../images/products/Camera.jfif";
-import Tablets from "../images/products/Tablet.jfif";
+import Audio from "../images/products/Headphones-1.jfif";
+import Computers from "../images/products/Laptop-1.jfif";
+import Wearables from "../images/products/Watch-1.jfif";
+import Photography from "../images/products/Camera-1.jfif";
+import Tablets from "../images/products/Tablet-1.jfif";
 
 function Tab(props) {
     return(
