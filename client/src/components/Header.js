@@ -1,8 +1,10 @@
 import React, {useState, useEffect} from "react";
-import {Link, NavLink} from "react-router-dom";
+import {Link, NavLink, useNavigate} from "react-router-dom";
 
 import MenuIcon from "../images/icons/menu.png"
-import {ShoppingCart} from "lucide-react";
+import {ShoppingCart, LogOut, User} from "lucide-react";
+
+import {useAuth} from '../context/AuthContext';
 
 
 const Header = () => {
@@ -32,6 +34,14 @@ const Header = () => {
             window.removeEventListener("storage", updateCartCount);
         };
     }, []);
+
+    const {user, isAuthenticated, isAdmin, logout} = useAuth();
+    const navigate = useNavigate();
+
+    const handleLogout = () => {
+        logout();
+        navigate('/login');
+    };
 
     return (
         <>
@@ -69,6 +79,42 @@ const Header = () => {
                         <button className="md:hidden p-2" onClick={() => setIsOpen((!isOpen))}>
                             <img src={MenuIcon} alt="Menu" className="w-5 h-5"/>
                         </button>
+                        {isAuthenticated ? (
+                            <div className="flex items-center gap-3">
+                        <span className="hidden items-center gap-1.5 text-sm text-gray-700 sm:inline-flex">
+                            <User className="h-4 w-4 text-gray-500"/>
+                            <span>{user?.email}</span>
+                            {isAdmin && (
+                                <span className="rounded bg-blue-100 px-1.5 py-0.5 text-xs font-medium text-blue-700">
+                                Admin
+                            </span>
+                            )}
+                        </span>
+                                <button
+                                    type="button"
+                                    onClick={handleLogout}
+                                    className="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:bg-gray-100"
+                                >
+                                    <LogOut className="h-4 w-4"/>
+                                    <span>Выйти</span>
+                                </button>
+                            </div>
+                        ) : (
+                            <div className="flex items-center gap-2">
+                                <Link
+                                    to="/login"
+                                    className="rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:bg-gray-100"
+                                >
+                                    Войти
+                                </Link>
+                                <Link
+                                    to="/register"
+                                    className="rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white transition hover:bg-blue-700"
+                                >
+                                    Регистрация
+                                </Link>
+                            </div>
+                        )}
                     </div>
                 </div>
 
