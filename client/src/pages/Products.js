@@ -1,25 +1,25 @@
-import React, { useEffect, useState } from 'react';
-import { SlidersHorizontal, Search } from 'lucide-react';
+import React, {useEffect, useState} from 'react';
+import {SlidersHorizontal, Search} from 'lucide-react';
 import api from '../api/axios';
 import MobileFilterDrawer from '../scripts/MobileFilterDrawer';
 import SortDropdown from '../components/SortDropdown';
 import FilterSidebar from '../components/FilterSidebar';
 import ProductCard from '../components/ProductCard';
-import { normalizeProduct } from '../utils/productAdapter';
+import {normalizeProduct} from '../utils/productAdapter';
 
 const PAGE_LIMIT = 6;
 
 const mapSortToParams = (sortBy) => {
     switch (sortBy) {
         case 'price-asc':
-            return { sort_by: 'price', order: 'asc' };
+            return {sort_by: 'price', order: 'asc'};
         case 'price-desc':
-            return { sort_by: 'price', order: 'desc' };
+            return {sort_by: 'price', order: 'desc'};
         case 'name-desc':
-            return { sort_by: 'title', order: 'desc' };
+            return {sort_by: 'title', order: 'desc'};
         case 'name-asc':
         default:
-            return { sort_by: 'title', order: 'asc' };
+            return {sort_by: 'title', order: 'asc'};
     }
 };
 
@@ -42,7 +42,6 @@ const Products = () => {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
 
-    // При изменении фильтров, поиска или сортировки возвращаемся на 1-ю страницу
     useEffect(() => {
         setPage(1);
     }, [search, priceValues, selectedRatings, sortBy]);
@@ -55,7 +54,7 @@ const Products = () => {
             setError('');
 
             try {
-                const { sort_by, order } = mapSortToParams(sortBy);
+                const {sort_by, order} = mapSortToParams(sortBy);
                 const params = {
                     page,
                     limit: PAGE_LIMIT,
@@ -76,7 +75,7 @@ const Products = () => {
                     params.min_rating = Math.min(...selectedRatings);
                 }
 
-                const { data } = await api.get('/products', { params });
+                const {data} = await api.get('/products', {params});
                 if (cancelled) return;
 
                 const rawItems = Array.isArray(data.items) ? data.items : [];
@@ -125,7 +124,8 @@ const Products = () => {
                 </div>
 
                 <div className="relative w-full md:w-80">
-                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+                    <Search
+                        className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400"/>
                     <input
                         type="text"
                         value={search}
@@ -141,7 +141,7 @@ const Products = () => {
                 onClick={() => setIsMobileOpen(true)}
                 className="mb-4 flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm transition-colors hover:bg-gray-50 lg:hidden"
             >
-                <SlidersHorizontal className="h-5 w-5" />
+                <SlidersHorizontal className="h-5 w-5"/>
                 Filters
             </button>
 
@@ -158,7 +158,7 @@ const Products = () => {
                 <p className="text-sm text-gray-600">
                     {meta.total_items} products
                 </p>
-                <SortDropdown sortBy={sortBy} setSortBy={setSortBy} />
+                <SortDropdown sortBy={sortBy} setSortBy={setSortBy}/>
             </div>
 
             <div className="flex gap-8">
@@ -180,7 +180,7 @@ const Products = () => {
 
                     {loading ? (
                         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                            {Array.from({ length: PAGE_LIMIT }).map((_, idx) => (
+                            {Array.from({length: PAGE_LIMIT}).map((_, idx) => (
                                 <div
                                     key={idx}
                                     className="h-80 animate-pulse rounded-lg border border-gray-200 bg-white p-4"
@@ -195,7 +195,7 @@ const Products = () => {
                         <>
                             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                                 {products.map((product) => (
-                                    <ProductCard key={product.id} product={product} />
+                                    <ProductCard key={product.id} product={product}/>
                                 ))}
                             </div>
 
@@ -211,7 +211,7 @@ const Products = () => {
                                     </button>
                                     <span className="px-3 text-sm text-gray-700">
                     Страница {meta.current_page} из {meta.total_pages}
-                  </span>
+                    </span>
                                     <button
                                         type="button"
                                         disabled={page >= meta.total_pages}
