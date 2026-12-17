@@ -8,11 +8,19 @@ import {useAuth} from '../context/AuthContext';
 
 
 const Header = () => {
-    const navigation = [
+    const customerNavigation = [
         {name: "Products", href: "/"},
         {name: "Categories", href: "/categories"},
         {name: "Deals", href: "/deals"},
         {name: "About", href: "/about"},
+    ];
+
+    const adminNavigation = [
+        {name: "Products", href: "/"},
+        {name: "Categories", href: "/categories"},
+        {name: "Deals", href: "/deals"},
+        {name: "About", href: "/about"},
+        {name: "AdminDashboard", href: "/admin"},
     ];
 
     const [isOpen, setIsOpen] = useState(false);
@@ -36,12 +44,14 @@ const Header = () => {
     }, []);
 
     const {user, isAuthenticated, isAdmin, logout} = useAuth();
+    const navigation = user?.role !== "admin" ? customerNavigation : adminNavigation;
     const navigate = useNavigate();
 
     const handleLogout = () => {
         logout();
         navigate('/login');
     };
+
 
     return (
         <>

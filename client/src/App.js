@@ -10,6 +10,7 @@ import Cart from "./pages/Cart";
 import ProductDetail from "./pages/ProductDetail";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import AdminDashboard from "./pages/AdminDashboard"
 import AuthProvider from "./context/AuthContext";
 import {CartProvider} from "./context/CartContext"
 
@@ -34,6 +35,7 @@ function App() {
                             <Route path="/product/:id" element={<ProductDetail/>}/>
                             <Route path="/login" element={<Login/>}/>
                             <Route path="/register" element={<Register/>}/>
+                            <Route path="/admin" element={<AdminDashboard/>}/>
                         </Routes>
                     </main>
 
