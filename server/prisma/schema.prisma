@@ -1,0 +1,64 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model User {
+  id            Int      @id @default(autoincrement())
+  email         String   @unique
+  password_hash String
+  role          Role     @default(customer)
+  created_at    DateTime @default(now())
+  cart          Cart?
+}
+
+model Product {
+  id             Int        @id @default(autoincrement())
+  title          String     @db.VarChar(100)
+  description    String     @db.Text
+  price          Decimal    @db.Decimal(10, 2)
+  rating         Float      @default(0)
+  images         Json
+  stock_quantity Int        @default(0)
+  created_at     DateTime   @default(now())
+  category       String     @db.VarChar(50)
+  rating_base    String     @db.VarChar(100)
+  specs          Json
+  cartItems      CartItem[]
+}
+
+model Cart {
+  id     Int        @id @default(autoincrement())
+  userId Int        @unique
+  user   User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items  CartItem[]
+}
+
+model CartItem {
+  id        Int     @id @default(autoincrement())
+  cartId    Int
+  productId Int
+  quantity  Int     @default(1)
+  cart      Cart    @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([cartId, productId])
+  @@index([productId])
+  @@index([cartId])
+}
+
+model PromoCode {
+  id                  Int     @id @default(autoincrement())
+  code                String  @unique
+  discount_percentage Float
+  is_active           Boolean @default(true)
+}
+
+enum Role {
+  customer
+  admin
+}
