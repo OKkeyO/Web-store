@@ -135,6 +135,27 @@ export const getProducts = async (req: Request, res: Response) => {
     }
 }
 
+export const getProduct = async (req: Request, res: Response) => {
+    try {
+        const id = Number(req.params.id);
+        if (!Number.isInteger(id) || id <= 0) {
+            return res.status(400).json({message: 'Некорректный ID товара'});
+        }
+        const product = await prisma.product.findUnique({
+            where: {id},
+        });
+
+        if (!product) {
+            return res.status(404).json({message: 'Товар не найден'});
+        }
+
+        return res.status(200).json({product});
+    } catch (err) {
+        console.error('Get product error:', err);
+        return res.status(500).json({message: 'Внутренняя ошибка сервера'});
+    }
+}
+
 export const createProduct = async (req: Request, res: Response) => {
     try {
         const parsed = productCreateSchema.safeParse(req.body);
